@@ -6,7 +6,8 @@ na = np.newaxis
 import scipy.stats as stats
 import scipy.special as special
 import scipy.linalg
-from numpy.core.umath_tests import inner1d
+def inner1d(a, b):
+    return np.einsum('...i,...i->...', a, b)
 
 from . import general
 
